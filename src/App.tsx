@@ -116,9 +116,9 @@ const consultationServiceOptions = [
 ];
 
 const contactDetails = {
-  email: 'consultations@permit-engineering-packages.example',
-  phone: '+1 (800) 555-0142',
-  phoneHref: '+18005550142',
+  email: 'info@permitengineeringgroup.com',
+  phone: '(903) 392-6239',
+  phoneHref: '+19033926239',
 };
 
 function toLocalDateValue(date: Date) {
@@ -165,7 +165,7 @@ const faqs = [
   {
     question: 'Do you work with projects outside one local market?',
     answer:
-      'Permit-Engineering Packages coordinates project documentation across the United States. Requirements vary by jurisdiction, so the applicable location and review process are part of defining each project scope.',
+      'Permit Engineering Group coordinates project documentation across the United States. Requirements vary by jurisdiction, so the applicable location and review process are part of defining each project scope.',
   },
   {
     question: 'Can documents be sealed?',
@@ -191,8 +191,8 @@ function BrandMark({ light = false }: { light?: boolean }) {
         <img className="brand-logo-image" src={permitEngineeringLogo} alt="" />
       </span>
       <span className="brand-name">
-        <strong>PERMIT-ENGINEERING</strong>
-        <small>PACKAGES LLC</small>
+        <strong>PERMIT ENGINEERING</strong>
+        <small>GROUP LLC</small>
       </span>
     </span>
   );
@@ -250,7 +250,7 @@ function App() {
       ['Project description', values.get('description')],
     ];
     const body = entries.map(([label, value]) => `${label}: ${String(value ?? '')}`).join('\n');
-    const subject = encodeURIComponent('Consultation request — Permit-Engineering Packages');
+    const subject = encodeURIComponent('Consultation request — Permit Engineering Group');
     const encodedBody = encodeURIComponent(body);
     setConsultationFeedback('Your email app should open with a draft addressed to the email listed in Contact details. Review it before sending. This website does not store or deliver your information; your preferred date is not a booking and availability must be confirmed.');
     window.setTimeout(() => {
@@ -290,7 +290,7 @@ function App() {
       </div>
       <header className="site-header">
         <div className="section-wrap header-inner">
-          <a href="#top" className="brand-anchor focus-ring" aria-label="Permit-Engineering Packages home">
+          <a href="#top" className="brand-anchor focus-ring" aria-label="Permit Engineering Group home">
             <BrandMark light />
           </a>
           <nav className="desktop-nav" aria-label="Main navigation">
@@ -474,7 +474,7 @@ function App() {
                 <span className="eyebrow">05 — THE PEOPLE</span>
                 <h2 className="display" id="team-title">A considered team.<br /><em>Clear responsibility.</em></h2>
               </div>
-              <p>Meet the people behind Permit-Engineering Packages. Each role is part of bringing project documentation into focus.</p>
+              <p>Meet the people behind Permit Engineering Group. Each role is part of bringing project documentation into focus.</p>
             </div>
             <div className="team-roster">
               {team.map((person) => (
@@ -689,7 +689,7 @@ function App() {
               </div>
             </div>
             <div className="brief-bottom">
-              <span>Permit-Engineering Packages LLC</span>
+              <span>Permit Engineering Group LLC</span>
               <span>Clear documentation. Considered coordination.</span>
             </div>
           </div>
@@ -720,7 +720,7 @@ function App() {
           </div>
         </div>
         <div className="section-wrap footer-legal">
-          <span>© {new Date().getFullYear()} Permit-Engineering Packages LLC</span>
+          <span>© {new Date().getFullYear()} Permit Engineering Group LLC</span>
           <span>Seals, where required, are jurisdiction-, discipline-, and scope-specific and follow professional review.</span>
           <a href="#top" aria-label="Back to top" className="back-top focus-ring">Back to top <ArrowDown size={13} /></a>
         </div>
