@@ -203,6 +203,8 @@ function App() {
   const [openFaq, setOpenFaq] = useState<number | null>(0);
   const [copied, setCopied] = useState(false);
   const [consultationFeedback, setConsultationFeedback] = useState('');
+  const [consultationError, setConsultationError] = useState('');
+  const [submitting, setSubmitting] = useState(false);
   const [calendarStartDate] = useState(() => {
     const today = new Date();
     return new Date(today.getFullYear(), today.getMonth(), today.getDate());
@@ -231,7 +233,7 @@ function App() {
     }
   };
 
-  const prepareConsultationEmail = (event: FormEvent<HTMLFormElement>) => {
+  const submitConsultation = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
     const form = event.currentTarget;
     if (!form.reportValidity()) return;
@@ -240,22 +242,37 @@ function App() {
       setCalendarOpen(true);
       return;
     }
+
     const values = new FormData(form);
-    const entries = [
-      ['Name', values.get('name')],
-      ['Email', values.get('email')],
-      ['Phone', values.get('phone')],
-      ['Service', values.get('service')],
-      ['Preferred date', values.get('date')],
-      ['Project description', values.get('description')],
-    ];
-    const body = entries.map(([label, value]) => `${label}: ${String(value ?? '')}`).join('\n');
-    const subject = encodeURIComponent('Consultation request — Permit Engineering Group');
-    const encodedBody = encodeURIComponent(body);
-    setConsultationFeedback('Your email app should open with a draft addressed to the email listed in Contact details. Review it before sending. This website does not store or deliver your information; your preferred date is not a booking and availability must be confirmed.');
-    window.setTimeout(() => {
-      window.location.href = `mailto:${contactDetails.email}?subject=${subject}&body=${encodedBody}`;
-    }, 180);
+    setSubmitting(true);
+    setConsultationError('');
+    setConsultationFeedback('');
+    try {
+      const response = await fetch('/api/consultation', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          name: values.get('name'),
+          email: values.get('email'),
+          phone: values.get('phone'),
+          service: values.get('service'),
+          date: values.get('date'),
+          description: values.get('description'),
+        }),
+      });
+      const result = (await response.json().catch(() => ({}))) as { error?: string };
+      if (!response.ok) {
+        setConsultationError(result.error || 'The request could not be sent. Please try again.');
+        return;
+      }
+      form.reset();
+      setSelectedConsultationDate(undefined);
+      setConsultationFeedback('Your request was sent to Permit Engineering Group. Your preferred date is not a booking, and the team will confirm availability.');
+    } catch {
+      setConsultationError('The request could not be sent. Please try again or email info@permitengineeringgroup.com.');
+    } finally {
+      setSubmitting(false);
+    }
   };
 
   return (
@@ -550,7 +567,7 @@ function App() {
                 <p><strong>Phone</strong><br />{contactDetails.phone}</p>
               </div>
             </div>
-            <form className="consultation-form" onSubmit={prepareConsultationEmail} data-testid="form-consultation">
+            <form className="consultation-form" onSubmit={submitConsultation} data-testid="form-consultation">
               <div className="form-heading">
                 <span className="eyebrow">CONSULTATION REQUEST</span>
                 <span className="form-required">All fields required</span>
@@ -656,10 +673,11 @@ function App() {
                   <textarea name="description" required minLength={10} maxLength={2500} rows={4} placeholder="Project location or jurisdiction, work involved, and any permit review notes." data-testid="input-consultation-description" />
                 </label>
               </div>
-              <p className="form-disclosure">Submitting prepares an email draft addressed to the email listed in Contact details. Nothing is stored or sent by this website. Please review and send the draft yourself; availability for your preferred date must be confirmed.</p>
-              <button className="button button-primary consultation-submit focus-ring" type="submit" data-testid="button-submit-consultation">
-                Prepare email draft <ArrowRight size={16} />
+              <p className="form-disclosure">Submitting emails this request to Permit Engineering Group. It is not stored on the website. Your preferred date is a request only and must be confirmed.</p>
+              <button className="button button-primary consultation-submit focus-ring" type="submit" disabled={submitting} data-testid="button-submit-consultation">
+                {submitting ? 'Sending…' : <>Send request <ArrowRight size={16} /></>}
               </button>
+              {consultationError && <p className="form-feedback form-feedback-error" role="alert">{consultationError}</p>}
               {consultationFeedback && <p className="form-feedback" role="status" data-testid="status-consultation-feedback">{consultationFeedback}</p>}
             </form>
           </div>
