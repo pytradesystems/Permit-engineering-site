@@ -14,6 +14,7 @@ import {
   FileText,
   Layers3,
   Mail,
+  MapPin,
   Menu,
   MoveUpRight,
   Phone,
@@ -119,6 +120,9 @@ const contactDetails = {
   email: 'info@permitengineeringgroup.com',
   phone: '(903) 392-6239',
   phoneHref: '+19033926239',
+  street: '400 Porter Street',
+  cityLine: 'Taylor, TX 76574',
+  mapHref: 'https://maps.google.com/?q=400+Porter+Street,+Taylor,+TX+76574',
 };
 
 function toLocalDateValue(date: Date) {
@@ -727,6 +731,10 @@ function App() {
               <a href={`tel:${contactDetails.phoneHref}`} className="focus-ring">
                 <Phone size={13} aria-hidden="true" />
                 <span>{contactDetails.phone}</span>
+              </a>
+              <a href={contactDetails.mapHref} className="footer-address focus-ring" target="_blank" rel="noreferrer">
+                <MapPin size={13} aria-hidden="true" />
+                <span>{contactDetails.street}<br />{contactDetails.cityLine}</span>
               </a>
             </div>
           </div>
