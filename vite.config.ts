@@ -3,7 +3,7 @@ import { fileURLToPath } from 'node:url';
 import react from '@vitejs/plugin-react';
 import tailwindcss from '@tailwindcss/vite';
 import { defineConfig, loadEnv, type ViteDevServer } from 'vite';
-import { readConsultation, sendConsultation } from './server/consultation';
+import { readConsultation, sendConsultation } from './api/consultation';
 
 const root = path.dirname(fileURLToPath(import.meta.url));
 
