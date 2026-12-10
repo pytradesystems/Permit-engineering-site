@@ -30,7 +30,7 @@ const permitEngineeringLogo = '/images/logo.svg';
 const austinPortrait = '/images/team/austin-foos.jpeg';
 const zacharyPortrait = '/images/team/zachary-alexander.jpeg';
 const financialManagerPortrait = '/images/team/jordan-bryant.jpeg';
-const engineerPortrait = '/images/team/richard-meyer.jpeg';
+const engineerPortrait = '/images/team/edward-robison.jpg';
 
 const services = [
   {
@@ -81,7 +81,7 @@ const team = [
   { name: 'Austin Foos', role: 'Owner', image: austinPortrait, number: '01' },
   { name: 'Zachary Alexander', role: 'Project Manager', image: zacharyPortrait, number: '02' },
   { name: 'Jordan Bryant', role: 'Financial Manager', image: financialManagerPortrait, number: '03' },
-  { name: 'Richard Meyer', role: 'Professional Engineer', image: engineerPortrait, number: '04' },
+  { name: 'Edward Robison', role: 'Professional Engineer', image: engineerPortrait, number: '04' },
 ];
 
 const consultationServiceOptions = [
